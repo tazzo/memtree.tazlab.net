@@ -1315,9 +1315,15 @@ details.faq[open] summary::after {
   .hero {
     padding: 36px 0 36px;
   }
+  .hero-badge {
+    font-size: 0.76rem;
+    padding: 5px 10px;
+    gap: 6px;
+  }
   .install-pill {
-    font-size: 0.82rem;
-    padding: 8px 10px 8px 12px;
+    font-size: 0.78rem;
+    padding: 8px 8px 8px 12px;
+    gap: 8px;
   }
   .hero-ctas .btn {
     width: 100%;
