@@ -4,8 +4,8 @@
   "description": "Plain Markdown, Git, and pure Bash memory vaults for humans and AI agents.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f8f7f4",
-  "theme_color": "#0284c7",
+  "background_color": "#f6f8fb",
+  "theme_color": "#0068b8",
   "icons": [
     {
       "src": "/icon-192.png",
