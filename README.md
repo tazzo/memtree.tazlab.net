@@ -18,7 +18,12 @@ memtree.tazlab.net/
     ├── faq.html                    # Frequently asked questions, credits & license
     ├── styles.css                  # Warm light default + dark mode design system
     ├── app.js                      # Theme toggle, copy buttons, interactive demo vault
-    ├── favicon.svg                 # Minimal 3-level tree mark
+    ├── site.webmanifest            # Web app / browser icon manifest
+    ├── favicon.ico                 # Multi-size favicon (16/32/48, no-letters mark)
+    ├── favicon-{16,32,48}x*.png    # Small browser tab PNG icons (no-letters mark)
+    ├── logo-{64,128,256}.png       # Navbar & display logo PNGs (`mt` mark)
+    ├── apple-touch-icon.png        # 180×180 Apple touch icon (`mt` mark)
+    ├── icon-{192,512}.png          # PWA & Open Graph icons (`mt` mark)
     └── robots.txt
 ```
 
