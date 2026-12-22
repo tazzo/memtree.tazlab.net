@@ -77,24 +77,62 @@ ln -s ~/.local/share/memtree.md ~/.claude/skills/memtree   # Claude Code
       </p>
 
       <h2>2. Initialize a new vault (or adopt an existing one)</h2>
-      <p>Open your AI agent inside any folder and say:</p>
-      <div class="code-block">
-        <div class="code-head"><span>prompt</span></div>
-<pre><code>init</code></pre>
-      </div>
-      <ul>
-        <li><strong>Empty directory:</strong> the agent explains the structure, asks for your <strong>vault title</strong>, <strong>preferred language</strong>, <strong>Level-1 domains</strong> (defaulting to <code>life/</code>, <code>work/</code>, <code>learning/</code>, <code>tech/</code>), <strong>Git / remote backup preference</strong>, and <strong>agent slug</strong> (if unknown), then builds the vault and runs the checks.</li>
-        <li><strong>Non-empty directory:</strong> nothing is moved automatically. The agent offers a read-only scan first and proposes a clean <code>old path → new path</code> mapping for your explicit approval.</li>
-      </ul>
+      <p>
+        There are <strong>two ways</strong> to initialize a folder—pick whichever fits how you work.
+      </p>
 
-      <p>You can also call the initializer directly from your terminal:</p>
+      <h3>Option A — With an AI agent (recommended)</h3>
+      <p>
+        This is <strong>not</strong> a terminal command. After installing the skill in Step 1:
+      </p>
+      <ol>
+        <li><strong>Create or enter the folder</strong> you want to turn into a vault (empty or already full of notes):</li>
+      </ol>
+      <div class="code-block">
+        <div class="code-head">
+          <span>terminal</span>
+          <button class="copy-btn" type="button" data-copy="mkdir my-vault &amp;&amp; cd my-vault">Copy</button>
+        </div>
+<pre><code>mkdir my-vault &amp;&amp; cd my-vault</code></pre>
+      </div>
+      <ol start="2">
+        <li><strong>Launch your AI agent inside that folder</strong> (for example <code>claude</code>, <code>codex</code>, <code>gemini</code>, <code>opencode</code>, or open the folder in Cursor / VS Code / Antigravity).</li>
+        <li><strong>Send this message in the agent's chat</strong> (any language works):</li>
+      </ol>
+      <div class="code-block">
+        <div class="code-head">
+          <span>agent chat message (not a shell command)</span>
+          <button class="copy-btn" type="button" data-copy="Use memtree to initialize this folder.">Copy</button>
+        </div>
+<pre><code>Use memtree to initialize this folder.</code></pre>
+      </div>
+      <p style="font-size:0.9rem;color:var(--muted);margin-top:-8px;">
+        (Once the skill is active, shorter phrases like <code>init</code> or <em>“set up memtree here”</em> work too.)
+      </p>
+      <ul>
+        <li><strong>Empty directory:</strong> the agent explains the layout, asks for your <strong>vault title</strong>, <strong>preferred language</strong>, <strong>Level-1 domains</strong> (defaulting to <code>life/</code>, <code>work/</code>, <code>learning/</code>, <code>tech/</code>), <strong>Git / remote backup preference</strong>, and <strong>agent slug</strong> (if unknown), then builds the vault and runs the checks.</li>
+        <li><strong>Existing non-empty directory:</strong> nothing is moved automatically. Send this message in the agent's chat to preview first:</li>
+      </ul>
+      <div class="code-block">
+        <div class="code-head">
+          <span>agent chat message (existing folder)</span>
+          <button class="copy-btn" type="button" data-copy="Scan this folder with memtree and propose a layout before moving anything.">Copy</button>
+        </div>
+<pre><code>Scan this folder with memtree and propose a layout before moving anything.</code></pre>
+      </div>
+
+      <h3>Option B — Without an AI agent (terminal only)</h3>
+      <p>Run the initializer script directly from Bash—no agent required:</p>
       <div class="code-block">
         <div class="code-head">
           <span>init-memtree.sh</span>
           <button class="copy-btn" type="button" data-copy="bash ~/.agents/skills/memtree/scripts/init-memtree.sh --target ./my-vault">Copy</button>
         </div>
-<pre><code># Default setup
+<pre><code># If installed via: npx skills add tazzo/memtree.md
 bash ~/.agents/skills/memtree/scripts/init-memtree.sh --target ./my-vault
+
+# If installed manually via: git clone ... ~/.local/share/memtree.md
+bash ~/.local/share/memtree.md/scripts/init-memtree.sh --target ./my-vault
 
 # Custom title, language, domains, and local Git repo
 bash ~/.agents/skills/memtree/scripts/init-memtree.sh \

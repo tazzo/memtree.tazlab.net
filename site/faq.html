@@ -87,7 +87,7 @@
           <summary>What if I don't use Git?</summary>
           <div class="faq-body">
             <p>
-              Git is recommended (especially for syncing multiple machines and keeping verbatim log history), and <code>init</code> checks whether Git and a remote backup exist. If you choose not to use Git, <code>memtree.md</code> still works—and during compaction, summarized logs move safely into <code>archive/</code> instead of being deleted.
+              Git is recommended (especially for syncing multiple machines and keeping verbatim log history), and initialization checks whether Git and a remote backup exist. If you choose not to use Git, <code>memtree.md</code> still works—and during compaction, summarized logs move safely into <code>archive/</code> instead of being deleted.
             </p>
           </div>
         </details>
@@ -105,7 +105,7 @@
           <summary>Can I adopt an existing messy folder or Obsidian vault?</summary>
           <div class="faq-body">
             <p>
-              Yes—and safely. When you run <code>init</code> in a non-empty folder, nothing moves automatically. Your agent runs a read-only scan, proposes a clear <code>old path → new path</code> mapping, and waits for your approval. For adding just the scripts and config without touching content, run <code>init-memtree.sh --adopt</code>.
+              Yes—and safely. When you ask your AI agent to initialize a non-empty folder (in chat), nothing moves automatically. It runs a read-only scan, proposes a clear <code>old path → new path</code> mapping, and waits for your approval. For adding just the scripts and config without touching content, run <code>init-memtree.sh --adopt</code>.
             </p>
           </div>
         </details>
