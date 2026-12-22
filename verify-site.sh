@@ -55,7 +55,7 @@ for page in index.html system.html setup.html faq.html; do
   grep -q 'favicon.ico' "$p" || fail "$page does not reference favicon.ico"
   grep -q 'apple-touch-icon.png' "$p" || fail "$page does not reference apple-touch-icon.png"
   grep -q 'site.webmanifest' "$p" || fail "$page does not reference site.webmanifest"
-  grep -q 'logo-64.png' "$p" || fail "$page does not reference logo-64.png"
+  grep -q 'logo-128.png' "$p" || fail "$page does not reference logo-128.png"
   grep -qi 'johnny' "$p" || fail "$page missing Johnny Decimal credit"
   grep -q 'https://github.com/tazzo/memtree.md' "$p" || fail "$page missing GitHub repo link"
   if grep -Eq 'graph\.(sh|html)' "$p"; then
