@@ -1,12 +1,12 @@
-/* memtree.tazlab.net — editorial design system harmonized with the 3-layer blue logo
- * Palette sampled from logo: #1098e8 (sky) · #0068b8 (cerulean) · #003060 (deep navy)
+/* memtree.tazlab.net — editorial design system harmonized with the 3-layer blue cube logo
+ * Palette sampled from logo: #30a0f8 (azure) · #0068d8 (cobalt) · #002860 (royal navy)
  * Zero external fonts, zero build step, crisp cool-paper light default + deep-navy dark mode.
  */
 
 :root {
-  --logo-sky: #1098e8;
-  --logo-blue: #0068b8;
-  --logo-navy: #003060;
+  --logo-sky: #30a0f8;
+  --logo-blue: #0068d8;
+  --logo-navy: #002860;
 
   --bg: #f6f8fb;
   --bg-warm: #edf2f8;
@@ -18,10 +18,10 @@
   --text: #0a1e36;
   --text-2: #223a56;
   --muted: #536b87;
-  --accent: #0068b8;
-  --accent-hover: #005294;
-  --accent-soft: #e8f3fc;
-  --accent-border: #b3d8f6;
+  --accent: #0068d8;
+  --accent-hover: #004ea3;
+  --accent-soft: #e8f3fe;
+  --accent-border: #b0d6fb;
   --code-bg: #edf3fa;
   --code-text: #082442;
   --pre-bg: #071e36;
@@ -34,12 +34,12 @@
   --d-life: #0ea5e9;
   --d-work: #0f766e;
   --d-learning: #4f46e5;
-  --d-tech: #0068b8;
+  --d-tech: #0068d8;
   --d-backlog: #64748b;
 
   --ok: #0f766e;
   --ok-soft: #e9f7f5;
-  --warn: #0068b8;
+  --warn: #0068d8;
   --warn-soft: #eaf4fd;
   --warn-border: #b5d6f2;
 
@@ -79,7 +79,7 @@
   --d-life: #38bdf8;
   --d-work: #2dd4bf;
   --d-learning: #818cf8;
-  --d-tech: #1098e8;
+  --d-tech: #30a0f8;
   --d-backlog: #94a3b8;
 
   --ok: #34d399;
