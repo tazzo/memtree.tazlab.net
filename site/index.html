@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>memtree.md — A calm folder standard for humans and AI agents</title>
+  <meta name="description" content="Just a folder. Plain Markdown, Git, and pure Bash. Inspired by Johnny.Decimal by Johnny Noble, built for human clarity and conflict-free multi-agent memory.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1c1917"/>
+          <path d="M9 10v12h5M9 16h5" stroke="#a8a29e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="9" cy="8.5" r="2.75" fill="#d97706"/>
+          <circle cx="17.5" cy="16" r="2.75" fill="#16a34a"/>
+          <circle cx="22.5" cy="22" r="2.75" fill="#3b82f6"/>
+          <path d="M17.5 16h5" stroke="#a8a29e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 2"/>
+        </svg>
+        <span>memtree<span class="ext-md">.md</span></span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="system.html">The System</a>
+        <a href="setup.html">Setup &amp; Config</a>
+        <a href="faq.html">FAQ &amp; Credits</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle color theme">☾ Dark</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="dots" aria-hidden="true">
+              <i style="background:var(--d-life)"></i>
+              <i style="background:var(--d-work)"></i>
+              <i style="background:var(--d-learning)"></i>
+              <i style="background:var(--d-tech)"></i>
+            </span>
+            Open Agent Skill · MIT License · Zero runtime deps
+          </div>
+
+          <h1>Just a folder.<br>Calm for you, clear for AI agents.</h1>
+
+          <p class="lead">
+            <strong>memtree.md</strong> turns any directory into a durable, readable knowledge vault using plain Markdown, Git, and pure Bash—complete with an offline browser explorer and conflict-free memory for multiple AI agents.
+          </p>
+
+          <div class="install-pill">
+            <span><span class="prompt">$</span>npx skills add tazzo/memtree.md</span>
+            <button class="copy-btn" type="button" data-copy="npx skills add tazzo/memtree.md">Copy</button>
+          </div>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="system.html">Explore the system</a>
+            <a class="btn btn-secondary ext" href="https://github.com/tazzo/memtree.md" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+
+          <p class="hero-footnote">
+            No Python. No Node.js at runtime. No database. No vector store. No background server.
+          </p>
+        </div>
+
+        <aside class="cabinet-card" aria-label="Three-level filing hierarchy">
+          <div class="cabinet-head">
+            <span>my-vault /</span>
+            <span>3 fixed levels</span>
+          </div>
+          <div class="cabinet-levels">
+            <div class="lvl-row lvl-1">
+              <div class="lvl-tag">Level 1</div>
+              <div class="lvl-body">
+                <strong>Domain &nbsp;<code>tech/</code></strong>
+                <span>Broad area of life or work. Holds <code>META.md</code> only—like a filing-cabinet drawer.</span>
+              </div>
+            </div>
+            <div class="lvl-row lvl-2">
+              <div class="lvl-tag">Level 2</div>
+              <div class="lvl-body">
+                <strong>Topic &nbsp;<code>projects/</code></strong>
+                <span>Clear shelf inside the drawer. Still <code>META.md</code> only so maps stay tiny.</span>
+              </div>
+            </div>
+            <div class="lvl-row lvl-3">
+              <div class="lvl-tag">Level 3</div>
+              <div class="lvl-body">
+                <strong>Item &nbsp;<code>my-app/</code></strong>
+                <span>Free internal structure. Add a <code>README.md</code>, subfolders, PDFs, images, or notes.</span>
+              </div>
+            </div>
+          </div>
+          <div class="cabinet-footer">
+            <span>Lowercase <code>kebab-case</code></span>
+            <span>Unlimited slots per level</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="credit-callout">
+          <div class="credit-icon" aria-hidden="true">§</div>
+          <div>
+            <h3>Built on the shoulders of Johnny.Decimal</h3>
+            <p>
+              The filing-cabinet clarity, shallow three-level structure, and index-first habit in <strong>memtree.md</strong> are warmly inspired by <a class="ext" href="https://johnnydecimal.com/" target="_blank" rel="noopener"><strong>Johnny.Decimal</strong></a>, created by <strong>Johnny Noble</strong>. If you want numbered categories and a rich human-centered personal filing system, start with his work. <code>memtree.md</code> adapts that clarity for software folders and multi-agent Markdown workflows—dropping the 10-slot numeric ceiling in favor of lowercase <code>kebab-case</code>, pure Bash checks, and offline agent memory.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-warm">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Interactive Preview</div>
+          <h2>Try the offline explorer right here</h2>
+          <p>
+            Every initialized vault ships with a self-contained <code>index.html</code> and <code>memtree-docs.js</code> bundle. Double-click it from disk—no local server needed. Click around this tiny sample vault to see how inline <code>README.md</code> previews, status chips, and backlinks work together.
+          </p>
+        </div>
+
+        <div class="explorer-shell">
+          <div class="explorer-bar">
+            <div class="explorer-title">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>my-vault — index.html</span>
+            </div>
+            <span class="explorer-hint">file:// · offline ready</span>
+          </div>
+          <div class="explorer-grid">
+            <div class="explorer-side">
+              <input class="demo-search" id="demo-search" type="search" placeholder="Filter folders, files, descriptions…" aria-label="Filter demo vault">
+              <ul class="demo-tree" id="demo-tree"></ul>
+            </div>
+            <div class="explorer-main" id="demo-pane"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Four calm principles</div>
+          <h2>Everything earns its place</h2>
+          <p>
+            Most note systems break down in two ways: humans lose track of nested folders, and AI agents drown in thousands of tokens before answering a simple question. <code>memtree.md</code> solves both with four simple rules.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <span class="card-num">01 · PREDICTABILITY</span>
+            <h3>Three levels, then freedom</h3>
+            <p>
+              Levels 1–2 (<code>Domain / Topic</code>) stay clean with only <code>META.md</code>. Inside Level 3, organize notes, subfolders, and assets however fits the job.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">02 · LEAN CONTEXT</span>
+            <h3>Tiny startup map</h3>
+            <p>
+              <code>./indexer.sh</code> builds a compact <code>index.md</code> listing Levels 1–3 with one-line summaries. Agents orient in a single read instead of scanning the whole tree.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">03 · MULTI-AGENT</span>
+            <h3>Zero daily-log conflicts</h3>
+            <p>
+              A shared <code>STATE.md</code> holds current facts while each agent appends to its own <code>YYYY-MM-DD-&lt;agent&gt;.md</code> log. Two machines can work the same day cleanly.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">04 · ZERO DEPENDENCIES</span>
+            <h3>Plain files that outlive tools</h3>
+            <p>
+              Everything is Markdown, Git, and POSIX shell scripts (<code>find</code>, <code>awk</code>, <code>sed</code>, <code>sort</code>, <code>date</code>). Your notes stay readable in any editor decades from now.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-warm">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> One rulebook, every harness</div>
+          <h2>Works with the agent you already use</h2>
+          <p>
+            All rules live once in <code>AGENTS.md</code>. Thin pointer files keep every major coding assistant aligned without copying instructions across four files.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>File at vault root</th>
+                <th>Read by</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>AGENTS.md</code></td>
+                <td>Codex, Cursor, OpenCode, Windsurf, and <code>agents.md</code> tools</td>
+                <td>Single source of truth for boot order and rules</td>
+              </tr>
+              <tr>
+                <td><code>CLAUDE.md</code></td>
+                <td>Claude Code</td>
+                <td>Thin pointer (<code>@AGENTS.md</code>)</td>
+              </tr>
+              <tr>
+                <td><code>GEMINI.md</code></td>
+                <td>Gemini CLI &amp; Antigravity</td>
+                <td>Thin pointer to <code>AGENTS.md</code></td>
+              </tr>
+              <tr>
+                <td><code>.github/copilot-instructions.md</code></td>
+                <td>GitHub Copilot / VS Code</td>
+                <td>Thin pointer to <code>AGENTS.md</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Ready to organize a folder in two minutes?</h2>
+            <p>
+              Install the skill, open any empty or existing directory, and tell your agent <code>init</code>. Existing folders are scanned read-only before anything moves.
+            </p>
+          </div>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="setup.html">Read the setup guide</a>
+            <a class="btn btn-secondary" href="faq.html">FAQ &amp; Credits</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>memtree.md</strong>
+        <p>Plain Markdown, Git, and pure Bash memory vaults for humans and AI agents. Created by <a class="ext" href="https://github.com/tazzo" target="_blank" rel="noopener">tazzo</a> · MIT License.</p>
+        <p>Warmly inspired by <a class="ext" href="https://johnnydecimal.com/" target="_blank" rel="noopener">Johnny.Decimal</a> by <strong>Johnny Noble</strong>.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Guide</h4>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="system.html">The System</a></li>
+            <li><a href="setup.html">Setup &amp; Config</a></li>
+            <li><a href="faq.html">FAQ &amp; Credits</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a class="ext" href="https://github.com/tazzo/memtree.md" target="_blank" rel="noopener">GitHub Repo</a></li>
+            <li><a class="ext" href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills</a></li>
+            <li><a class="ext" href="https://agents.md" target="_blank" rel="noopener">AGENTS.md</a></li>
+            <li><a class="ext" href="https://johnnydecimal.com/" target="_blank" rel="noopener">Johnny.Decimal</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

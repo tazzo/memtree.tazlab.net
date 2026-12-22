@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ &amp; Credits — memtree.md</title>
+  <meta name="description" content="Straight answers about memtree.md, offline viewing, Git safety, multi-agent conflicts, and credits to Johnny Noble and Johnny.Decimal.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1c1917"/>
+          <path d="M9 10v12h5M9 16h5" stroke="#a8a29e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="9" cy="8.5" r="2.75" fill="#d97706"/>
+          <circle cx="17.5" cy="16" r="2.75" fill="#16a34a"/>
+          <circle cx="22.5" cy="22" r="2.75" fill="#3b82f6"/>
+          <path d="M17.5 16h5" stroke="#a8a29e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 2"/>
+        </svg>
+        <span>memtree<span class="ext-md">.md</span></span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="system.html">The System</a>
+        <a href="setup.html">Setup &amp; Config</a>
+        <a href="faq.html" aria-current="page">FAQ &amp; Credits</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle color theme">☾ Dark</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> FAQ &amp; Credits</div>
+      <h1>Plain answers, honest credit</h1>
+      <p class="lead">
+        Everything people usually ask before adopting a folder standard—and proper thanks to the ideas that made it possible.
+      </p>
+    </div>
+  </section>
+
+  <main id="main" class="section">
+    <div class="container">
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>How is this different from Johnny.Decimal?</summary>
+          <div class="faq-body">
+            <p>
+              <strong>Johnny.Decimal</strong>—created by <strong>Johnny Noble</strong> at <a class="ext" href="https://johnnydecimal.com/" target="_blank" rel="noopener">johnnydecimal.com</a>—is the direct inspiration for <code>memtree.md</code>'s three-level filing-cabinet clarity and index-first discipline.
+            </p>
+            <p>
+              Where Johnny.Decimal shines with numbered ranges (<code>10–19</code>, 10 slots per level) and a rich human-centered personal archive, <code>memtree.md</code> drops the 10-slot numeric ceiling, uses lowercase <code>kebab-case</code> for easy CLI/Git/grep workflows, and adds pure-Bash indexing plus conflict-free Markdown memory for AI agents.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>Do I need Python, Node.js, Docker, or a vector database?</summary>
+          <div class="faq-body">
+            <p>
+              No. At runtime, an initialized vault needs only <strong>Bash</strong> plus standard POSIX utilities (<code>find</code>, <code>awk</code>, <code>sort</code>, <code>sed</code>, <code>date</code>). Installing via <code>npx skills add tazzo/memtree.md</code> is optional—a plain <code>git clone</code> and symlink works just as well.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>Does <code>index.html</code> really work offline from <code>file://</code>?</summary>
+          <div class="faq-body">
+            <p>
+              Yes. <code>./indexer.sh</code> writes a companion <code>memtree-docs.js</code> bundle capped cleanly by <code>embed_max_kb</code> (default 150 KB per note) and <code>embed_total_max_mb</code> (default 4 MB total). Double-click <code>index.html</code> and you get lazy folder navigation, inline <code>README.md</code> previews, rendered Markdown, image previews, light/dark themes, and <strong>Links to &amp; Backlinks</strong>—all offline with zero server. When served over HTTP, it seamlessly uses <code>fetch()</code> for any extra files too.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>What if I don't use Git?</summary>
+          <div class="faq-body">
+            <p>
+              Git is recommended (especially for syncing multiple machines and keeping verbatim log history), and <code>init</code> checks whether Git and a remote backup exist. If you choose not to use Git, <code>memtree.md</code> still works—and during compaction, summarized logs move safely into <code>archive/</code> instead of being deleted.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>How do multiple AI agents avoid merge conflicts?</summary>
+          <div class="faq-body">
+            <p>
+              Each agent sets its own slug via <code>AGENT_NAME</code> (for example <code>laptop-claude</code> or <code>cloud-hermes</code>) and appends only to <code>logs/YYYY-MM-DD-&lt;agent&gt;.md</code>. Shared durable truth stays small and updated cleanly inside <code>STATE.md</code>.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>Can I adopt an existing messy folder or Obsidian vault?</summary>
+          <div class="faq-body">
+            <p>
+              Yes—and safely. When you run <code>init</code> in a non-empty folder, nothing moves automatically. Your agent runs a read-only scan, proposes a clear <code>old path → new path</code> mapping, and waits for your approval. For adding just the scripts and config without touching content, run <code>init-memtree.sh --adopt</code>.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>Why is there no force-directed graph view?</summary>
+          <div class="faq-body">
+            <p>
+              Big hairball node graphs look dramatic in screenshots and rarely help you find a note faster. Instead, <code>index.html</code> shows clean, clickable <strong>Links to &amp; Backlinks</strong> right under every folder preview and rendered Markdown document—zero visual noise, fast on every machine, and useful even on vaults with hundreds of notes.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq">
+          <summary>What about external tool folders like <code>backlog/</code> or <code>site/</code>?</summary>
+          <div class="faq-body">
+            <p>
+              Add them to <code>browse_dirs</code> in <code>.memtree.conf</code>. They stay browsable and readable inside <code>index.html</code> (skipping empty subdirectories so local clones stay tidy), while remaining exempt from <code>index.md</code> and lint errors. Use <code>exclude_dirs</code> to hide a directory completely (such as <code>.git</code> or <code>.worktrees</code>).
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="section" style="padding-bottom:0">
+        <div class="grid-2">
+          <article class="card">
+            <span class="card-num">INSPIRATION &amp; CREDIT</span>
+            <h3>Johnny.Decimal by Johnny Noble</h3>
+            <p>
+              <code>memtree.md</code> owes its core feeling of calm directly to <a class="ext" href="https://johnnydecimal.com/" target="_blank" rel="noopener"><strong>Johnny.Decimal</strong></a>, created by <strong>Johnny Noble</strong>. The filing-cabinet analogy, shallow hierarchy, clean upper levels, and index-first habit all grew out of studying his work.
+            </p>
+            <p>
+              <code>memtree.md</code> is an independent open-source project and is not affiliated with or endorsed by Johnny Noble or Johnny.Decimal.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">OPEN STANDARDS &amp; LICENSE</span>
+            <h3>Built for interoperability</h3>
+            <p>
+              Follows the open <a class="ext" href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills</a> repository format (<code>SKILL.md</code> at root) and the <a class="ext" href="https://agents.md" target="_blank" rel="noopener"><code>AGENTS.md</code></a> convention for single-source-of-truth instructions.
+            </p>
+            <p>
+              Released under the <strong>MIT License</strong> by <a class="ext" href="https://github.com/tazzo" target="_blank" rel="noopener">tazzo</a>. Source for <a class="ext" href="https://github.com/tazzo/memtree.md" target="_blank" rel="noopener">memtree.md</a> and <a class="ext" href="https://github.com/tazzo/memtree.tazlab.net" target="_blank" rel="noopener">this website</a> is public on GitHub.
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>memtree.md</strong>
+        <p>Plain Markdown, Git, and pure Bash memory vaults for humans and AI agents. Created by <a class="ext" href="https://github.com/tazzo" target="_blank" rel="noopener">tazzo</a> · MIT License.</p>
+        <p>Warmly inspired by <a class="ext" href="https://johnnydecimal.com/" target="_blank" rel="noopener">Johnny.Decimal</a> by <strong>Johnny Noble</strong>.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Guide</h4>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="system.html">The System</a></li>
+            <li><a href="setup.html">Setup &amp; Config</a></li>
+            <li><a href="faq.html">FAQ &amp; Credits</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a class="ext" href="https://github.com/tazzo/memtree.md" target="_blank" rel="noopener">GitHub Repo</a></li>
+            <li><a class="ext" href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills</a></li>
+            <li><a class="ext" href="https://agents.md" target="_blank" rel="noopener">AGENTS.md</a></li>
+            <li><a class="ext" href="https://johnnydecimal.com/" target="_blank" rel="noopener">Johnny.Decimal</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

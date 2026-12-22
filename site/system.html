@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The System — memtree.md</title>
+  <meta name="description" content="How the 3-level memtree.md hierarchy, META.md summaries, multi-agent memory, and 14-day compaction work. Inspired by Johnny.Decimal by Johnny Noble.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1c1917"/>
+          <path d="M9 10v12h5M9 16h5" stroke="#a8a29e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="9" cy="8.5" r="2.75" fill="#d97706"/>
+          <circle cx="17.5" cy="16" r="2.75" fill="#16a34a"/>
+          <circle cx="22.5" cy="22" r="2.75" fill="#3b82f6"/>
+          <path d="M17.5 16h5" stroke="#a8a29e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 2"/>
+        </svg>
+        <span>memtree<span class="ext-md">.md</span></span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="system.html" aria-current="page">The System</a>
+        <a href="setup.html">Setup &amp; Config</a>
+        <a href="faq.html">FAQ &amp; Credits</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle color theme">☾ Dark</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> The System</div>
+      <h1>A filing cabinet you can grep</h1>
+      <p class="lead">
+        Three shallow, predictable levels give every note a home—then get out of the way so real work can live naturally inside.
+      </p>
+    </div>
+  </section>
+
+  <main id="main" class="section">
+    <div class="container prose">
+      <h2>The filing-cabinet analogy</h2>
+      <p>
+        Inspired directly by <strong>Johnny Noble</strong>'s <a class="ext" href="https://johnnydecimal.com/" target="_blank" rel="noopener">Johnny.Decimal</a>, <code>memtree.md</code> asks you to imagine your folder as a physical cabinet:
+      </p>
+
+      <div class="grid-3" style="margin: 24px 0 28px; max-width: 100%;">
+        <div class="card">
+          <span class="card-num">LEVEL 1 · DRAWER</span>
+          <h3>Domain</h3>
+          <p>Broad area of your life or work, like <code>life/</code>, <code>work/</code>, <code>learning/</code>, or <code>tech/</code>. Holds only <code>META.md</code> and topic folders.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">LEVEL 2 · HANGING FOLDER</span>
+          <h3>Topic</h3>
+          <p>A crisp shelf inside a drawer, like <code>tech/projects/</code> or <code>work/clients/</code>. Still holds only <code>META.md</code> and item folders.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">LEVEL 3 · MANILA FOLDER</span>
+          <h3>Item</h3>
+          <p>Where actual notes, PDFs, images, code snippets, and subfolders live. Start with a concise <code>README.md</code>; add <code>INDEX.md</code> when it grows deep.</p>
+        </div>
+      </div>
+
+      <p>
+        Why keep Levels 1 and 2 empty of loose content files? Because an index only stays useful when it stays short. Both your eyes and an AI agent can read the entire Level 1–3 map (<code>index.md</code>) in a single glance and jump directly to <code>&lt;domain&gt;/&lt;topic&gt;/&lt;item&gt;/</code> without guessing.
+      </p>
+
+      <h2>What a complete vault looks like</h2>
+      <div class="code-block">
+        <div class="code-head">
+          <span>vault layout</span>
+          <span>lowercase kebab-case</span>
+        </div>
+<pre><code>my-vault/
+├── .memtree.conf                 # Plain key=value settings (no code execution)
+├── AGENTS.md                     # Single source of truth for agent boot order and rules
+├── CLAUDE.md                     # Thin pointer (@AGENTS.md)
+├── GEMINI.md                     # Thin pointer to AGENTS.md
+├── .github/copilot-instructions.md
+├── index.md                      # Compact Level 1–3 map for AI agents
+├── index.html                    # Lazy full-depth browser explorer + Markdown reader
+├── memtree-docs.js               # Offline Markdown bundle for file:// reading
+├── life/                         # Level 1 — Domain   (META.md only)
+│   └── home/                     # Level 2 — Topic    (META.md only)
+│       └── maintenance/          # Level 3 — Item     (free internal structure)
+├── work/
+│   └── clients/
+│       └── acme-corp/
+├── learning/
+│   └── reading/
+│       └── distributed-systems/
+└── tech/
+    ├── ops/
+    │   ├── rules/
+    │   │   └── golden-rules.md
+    │   └── memory/
+    │       ├── STATE.md          # Shared current-state snapshot (updated in place)
+    │       ├── SUMMARY.md        # Rolling compacted summary (> 14 days)
+    │       ├── logs/             # Per-agent daily logs: YYYY-MM-DD-&lt;agent&gt;.md
+    │       └── archive/          # Overflow tail (and safe store without Git)
+    └── projects/
+        └── my-app/</code></pre>
+      </div>
+
+      <h2>Optional <code>META.md</code> and status chips</h2>
+      <p>
+        Every governed folder at Levels 1–3 carries a tiny <code>META.md</code> describing what belongs there. At Level 3, optional YAML frontmatter lets you mark lifecycle status so the explorer can filter by it:
+      </p>
+      <div class="code-block">
+        <div class="code-head">
+          <span>tech/projects/my-app/META.md</span>
+          <button class="copy-btn" type="button" data-copy="---&#10;status: active&#10;---&#10;&#10;Project hub for my-app: architecture notes, runbooks, and release history.">Copy</button>
+        </div>
+<pre><code>---
+status: active
+---
+
+Project hub for my-app: architecture notes, runbooks, and release history.</code></pre>
+      </div>
+      <p>
+        Supported status tags: <code>active</code>, <code>paused</code>, <code>archived</code>, and <code>reference</code>. Inside any Level-3 item, a concise <code>README.md</code> is rendered inline when you click the folder in <code>index.html</code>, followed by <strong>Links to &amp; Backlinks</strong> computed offline from <code>memtree-docs.js</code>.
+      </p>
+
+      <h2>Conflict-free multi-agent memory</h2>
+      <p>
+        When you work with Claude Code on your laptop, Codex in CI, or an always-on assistant on a server, sharing one monolithic diary file creates endless merge conflicts and context bloat. <code>memtree.md</code> splits memory by pace of change:
+      </p>
+      <ul>
+        <li><strong><code>golden-rules.md</code></strong> — rare, durable principles every agent follows.</li>
+        <li><strong><code>STATE.md</code></strong> — one concise snapshot of current facts and active priorities, updated in place.</li>
+        <li><strong><code>logs/YYYY-MM-DD-&lt;agent&gt;.md</code></strong> — append-only per-agent daily logs so concurrent sessions never collide.</li>
+        <li><strong><code>SUMMARY.md</code></strong> — rolling compacted history for logs older than <code>compaction_days</code> (default 14 days).</li>
+        <li><strong><code>archive/</code></strong> — overflow tail from <code>SUMMARY.md</code>, and the safe resting place for compacted logs when Git is not enabled.</li>
+      </ul>
+
+      <p><strong>Standard agent boot order:</strong></p>
+      <div class="boot-flow" aria-label="Agent startup reading order">
+        <div class="boot-step">1. golden-rules.md<small>Stable principles</small></div>
+        <span class="boot-arrow" aria-hidden="true">→</span>
+        <div class="boot-step">2. STATE.md<small>Current truth</small></div>
+        <span class="boot-arrow" aria-hidden="true">→</span>
+        <div class="boot-step">3. logs/ (last 2–3 days)<small>Recent context</small></div>
+        <span class="boot-arrow" aria-hidden="true">→</span>
+        <div class="boot-step">4. index.md<small>Where everything lives</small></div>
+      </div>
+      <p>
+        <code>SUMMARY.md</code> and <code>archive/</code> are read only on demand—keeping routine startup context fast and predictable.
+      </p>
+
+      <h2>Safe 14-day compaction (with or without Git)</h2>
+      <p>
+        Each time <code>./indexer.sh</code> runs, it flags daily logs older than <code>compaction_days</code>. Your agent compresses older logs into 1–2 crisp bullets inside <code>SUMMARY.md</code>:
+      </p>
+      <ul>
+        <li><strong>With Git:</strong> the raw log can leave <code>logs/</code> once summarized—full verbatim history stays safely in Git commits.</li>
+        <li><strong>Without Git:</strong> nothing is deleted. Summarized logs move intact into <code>archive/</code> so you never lose a word.</li>
+      </ul>
+
+      <h2>Johnny.Decimal and memtree.md side by side</h2>
+      <p>
+        <code>memtree.md</code> exists because <a class="ext" href="https://johnnydecimal.com/" target="_blank" rel="noopener">Johnny.Decimal</a> (by <strong>Johnny Noble</strong>) proved how peaceful a shallow, index-driven folder system feels. Here is what stays the same and what shifts for AI-assisted vaults:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspect</th>
+              <th>Johnny.Decimal</th>
+              <th>memtree.md</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Core hierarchy</td>
+              <td>3 levels (Area / Category / ID)</td>
+              <td>3 levels (Domain / Topic / Item)</td>
+            </tr>
+            <tr>
+              <td>Naming &amp; limits</td>
+              <td>Numeric prefixes (<code>10–19</code>, up to 10×10 slots)</td>
+              <td>Lowercase <code>kebab-case</code>, no numeric ceiling</td>
+            </tr>
+            <tr>
+              <td>Master index</td>
+              <td>JDex (human-maintained index of IDs)</td>
+              <td>Auto-generated <code>index.md</code> + offline <code>index.html</code></td>
+            </tr>
+            <tr>
+              <td>Inside Level 3</td>
+              <td>Files &amp; folders for one ID</td>
+              <td>Free internal layout; inline <code>README.md</code> &amp; optional <code>INDEX.md</code></td>
+            </tr>
+            <tr>
+              <td>AI agent memory</td>
+              <td>Not its primary focus</td>
+              <td>Built-in <code>STATE.md</code>, per-agent logs, 14-day compaction</td>
+            </tr>
+            <tr>
+              <td>Tooling</td>
+              <td>Works anywhere; optional JDex tools</td>
+              <td>Two pure-Bash scripts (<code>indexer.sh</code>, <code>check-links.sh</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>memtree.md</strong>
+        <p>Plain Markdown, Git, and pure Bash memory vaults for humans and AI agents. Created by <a class="ext" href="https://github.com/tazzo" target="_blank" rel="noopener">tazzo</a> · MIT License.</p>
+        <p>Warmly inspired by <a class="ext" href="https://johnnydecimal.com/" target="_blank" rel="noopener">Johnny.Decimal</a> by <strong>Johnny Noble</strong>.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Guide</h4>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="system.html">The System</a></li>
+            <li><a href="setup.html">Setup &amp; Config</a></li>
+            <li><a href="faq.html">FAQ &amp; Credits</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a class="ext" href="https://github.com/tazzo/memtree.md" target="_blank" rel="noopener">GitHub Repo</a></li>
+            <li><a class="ext" href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills</a></li>
+            <li><a class="ext" href="https://agents.md" target="_blank" rel="noopener">AGENTS.md</a></li>
+            <li><a class="ext" href="https://johnnydecimal.com/" target="_blank" rel="noopener">Johnny.Decimal</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

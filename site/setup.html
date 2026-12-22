@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setup &amp; Configuration — memtree.md</title>
+  <meta name="description" content="Install memtree.md, initialize a new vault or safely adopt an existing folder, configure .memtree.conf, and run the pure-Bash indexer and link checker.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1c1917"/>
+          <path d="M9 10v12h5M9 16h5" stroke="#a8a29e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="9" cy="8.5" r="2.75" fill="#d97706"/>
+          <circle cx="17.5" cy="16" r="2.75" fill="#16a34a"/>
+          <circle cx="22.5" cy="22" r="2.75" fill="#3b82f6"/>
+          <path d="M17.5 16h5" stroke="#a8a29e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 2"/>
+        </svg>
+        <span>memtree<span class="ext-md">.md</span></span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="system.html">The System</a>
+        <a href="setup.html" aria-current="page">Setup &amp; Config</a>
+        <a href="faq.html">FAQ &amp; Credits</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle color theme">☾ Dark</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Setup &amp; Configuration</div>
+      <h1>From empty folder to indexed vault</h1>
+      <p class="lead">
+        Install once as an Agent Skill, run <code>init</code> in any directory, and customize everything through a plain <code>key=value</code> file called <code>.memtree.conf</code>.
+      </p>
+    </div>
+  </section>
+
+  <main id="main" class="section">
+    <div class="container prose">
+      <h2>1. Install the skill</h2>
+      <p>Using the open <a class="ext" href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills</a> CLI:</p>
+      <div class="code-block">
+        <div class="code-head">
+          <span>shell</span>
+          <button class="copy-btn" type="button" data-copy="npx skills add tazzo/memtree.md">Copy</button>
+        </div>
+<pre><code>npx skills add tazzo/memtree.md</code></pre>
+      </div>
+
+      <p>Or install manually with Git and a symlink (works without Node.js anywhere):</p>
+      <div class="code-block">
+        <div class="code-head">
+          <span>manual install</span>
+          <button class="copy-btn" type="button" data-copy="git clone https://github.com/tazzo/memtree.md.git ~/.local/share/memtree.md&#10;ln -s ~/.local/share/memtree.md ~/.claude/skills/memtree">Copy</button>
+        </div>
+<pre><code>git clone https://github.com/tazzo/memtree.md.git ~/.local/share/memtree.md
+ln -s ~/.local/share/memtree.md ~/.claude/skills/memtree   # Claude Code
+# or ~/.agents/skills/memtree, ~/.codex/skills/memtree, ~/.gemini/skills/memtree</code></pre>
+      </div>
+      <p>
+        <strong>Windows note:</strong> the bundled scripts use pure Bash and POSIX tools. On Windows, run them inside <strong>Git Bash</strong> or <strong>WSL</strong>.
+      </p>
+
+      <h2>2. Initialize a new vault (or adopt an existing one)</h2>
+      <p>Open your AI agent inside any folder and say:</p>
+      <div class="code-block">
+        <div class="code-head"><span>prompt</span></div>
+<pre><code>init</code></pre>
+      </div>
+      <ul>
+        <li><strong>Empty directory:</strong> the agent explains the structure, asks for your <strong>vault title</strong>, <strong>preferred language</strong>, <strong>Level-1 domains</strong> (defaulting to <code>life/</code>, <code>work/</code>, <code>learning/</code>, <code>tech/</code>), <strong>Git / remote backup preference</strong>, and <strong>agent slug</strong> (if unknown), then builds the vault and runs the checks.</li>
+        <li><strong>Non-empty directory:</strong> nothing is moved automatically. The agent offers a read-only scan first and proposes a clean <code>old path → new path</code> mapping for your explicit approval.</li>
+      </ul>
+
+      <p>You can also call the initializer directly from your terminal:</p>
+      <div class="code-block">
+        <div class="code-head">
+          <span>init-memtree.sh</span>
+          <button class="copy-btn" type="button" data-copy="bash ~/.agents/skills/memtree/scripts/init-memtree.sh --target ./my-vault">Copy</button>
+        </div>
+<pre><code># Default setup
+bash ~/.agents/skills/memtree/scripts/init-memtree.sh --target ./my-vault
+
+# Custom title, language, domains, and local Git repo
+bash ~/.agents/skills/memtree/scripts/init-memtree.sh \
+  --target ./my-vault \
+  --title "My Vault" \
+  --language en \
+  --domains "personal,work,projects" \
+  --ops-domain personal \
+  --agent laptop-claude \
+  --git-init
+
+# Preview without writing any files
+bash ~/.agents/skills/memtree/scripts/init-memtree.sh --target ./my-vault --dry-run
+
+# Add scripts/config/pointers to an existing folder without overwriting content
+bash ~/.agents/skills/memtree/scripts/init-memtree.sh \
+  --target ./existing-vault --adopt --exclude "tasks,site"</code></pre>
+      </div>
+
+      <h2>3. Configure <code>.memtree.conf</code></h2>
+      <p>
+        <code>.memtree.conf</code> lives at the root of your vault and is parsed safely without executing shell code. Edit any line and re-run <code>./indexer.sh</code>:
+      </p>
+      <div class="code-block">
+        <div class="code-head">
+          <span>.memtree.conf</span>
+          <button class="copy-btn" type="button" data-copy="vault_title=my-vault&#10;language=en&#10;ops_dir=tech/ops&#10;compaction_days=14&#10;&#10;explorer_max_depth=6&#10;embed_max_kb=150&#10;embed_total_max_mb=4&#10;&#10;exclude_dirs=.git,.github,.worktrees&#10;browse_dirs=backlog&#10;allow_files_dirs=&#10;ignore_missing_meta_dirs=">Copy</button>
+        </div>
+<pre><code># Vault identity &amp; defaults
+vault_title=my-vault
+language=en
+ops_dir=tech/ops
+compaction_days=14
+
+# Offline explorer &amp; Markdown bundle limits
+explorer_max_depth=6
+embed_max_kb=150
+embed_total_max_mb=4
+
+# Special directory rules (comma-separated relative paths)
+exclude_dirs=.git,.github,.worktrees
+browse_dirs=backlog
+allow_files_dirs=
+ignore_missing_meta_dirs=</code></pre>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Default</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>vault_title</code></td>
+              <td>Folder name</td>
+              <td>Title shown in <code>AGENTS.md</code>, <code>STATE.md</code>, <code>index.md</code>, and <code>index.html</code></td>
+            </tr>
+            <tr>
+              <td><code>language</code></td>
+              <td><code>en</code></td>
+              <td>Preferred language for vault notes, <code>META.md</code>, logs, <code>STATE.md</code>, and <code>SUMMARY.md</code></td>
+            </tr>
+            <tr>
+              <td><code>ops_dir</code></td>
+              <td><code>tech/ops</code></td>
+              <td>Relative path hosting <code>rules/</code> and <code>memory/</code></td>
+            </tr>
+            <tr>
+              <td><code>compaction_days</code></td>
+              <td><code>14</code></td>
+              <td>Age threshold (days) for daily log compaction reminders</td>
+            </tr>
+            <tr>
+              <td><code>explorer_max_depth</code></td>
+              <td><code>6</code></td>
+              <td>Maximum folder depth shown in lazy <code>index.html</code> (<code>index.md</code> &amp; <code>META.md</code> checks stay at Levels 1–3)</td>
+            </tr>
+            <tr>
+              <td><code>embed_max_kb</code></td>
+              <td><code>150</code></td>
+              <td>Max size per Markdown note bundled into <code>memtree-docs.js</code> for offline viewing</td>
+            </tr>
+            <tr>
+              <td><code>embed_total_max_mb</code></td>
+              <td><code>4</code></td>
+              <td>Total size cap for <code>memtree-docs.js</code> (active docs and Levels 1–3 prioritized)</td>
+            </tr>
+            <tr>
+              <td><code>exclude_dirs</code></td>
+              <td><code>.git,.github,.worktrees</code></td>
+              <td>Root directories completely hidden from <code>index.md</code>, <code>index.html</code>, and checks</td>
+            </tr>
+            <tr>
+              <td><code>browse_dirs</code></td>
+              <td><em>(empty)</em></td>
+              <td>Externally managed root dirs (e.g. <code>backlog</code>, <code>site</code>) readable in <code>index.html</code> (empty subdirs skipped to match Git clones), exempt from <code>index.md</code> and lint errors</td>
+            </tr>
+            <tr>
+              <td><code>allow_files_dirs</code></td>
+              <td><em>(empty)</em></td>
+              <td>Governed paths (exact or subtree) allowed to hold files at Levels 1–2 without <code>CONTENT_AT_LEVEL_*</code> errors</td>
+            </tr>
+            <tr>
+              <td><code>ignore_missing_meta_dirs</code></td>
+              <td><em>(empty)</em></td>
+              <td>Governed paths (exact or subtree) exempt from <code>MISSING_META</code> / <code>EMPTY_META</code> errors</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. Set <code>AGENT_NAME</code> for multi-agent setups</h2>
+      <p>
+        Export a short lowercase <code>kebab-case</code> slug in each agent's environment so it always writes to its own daily log without asking:
+      </p>
+      <div class="code-block">
+        <div class="code-head">
+          <span>shell environment</span>
+          <button class="copy-btn" type="button" data-copy='export AGENT_NAME="laptop-claude"'>Copy</button>
+        </div>
+<pre><code>export AGENT_NAME="laptop-claude"</code></pre>
+      </div>
+
+      <h2>5. Maintain with two pure-Bash scripts</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Script</th>
+              <th>What it does</th>
+              <th>Output</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>./indexer.sh</code></td>
+              <td>Checks <code>META.md</code> &amp; Level 1–2 cleanliness, flags logs older than <code>compaction_days</code>, rebuilds the compact agent map, lazy explorer, and offline Markdown bundle (with Links &amp; Backlinks)</td>
+              <td><code>index.md</code>, <code>index.html</code>, <code>memtree-docs.js</code>, <code>.index-timestamp</code>, <code>indexer-errors.log</code></td>
+            </tr>
+            <tr>
+              <td><code>./check-links.sh</code></td>
+              <td>Validates relative Markdown links across active notes and suggests moved-file candidates</td>
+              <td><code>link-errors.log</code> (exit <code>1</code> on errors)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        For the complete reference specification, see <a class="ext" href="https://github.com/tazzo/memtree.md/blob/main/references/architecture.md" target="_blank" rel="noopener"><code>references/architecture.md</code></a>, <a class="ext" href="https://github.com/tazzo/memtree.md/blob/main/references/migration-guide.md" target="_blank" rel="noopener"><code>migration-guide.md</code></a>, and <a class="ext" href="https://github.com/tazzo/memtree.md/blob/main/references/multi-agent-sync.md" target="_blank" rel="noopener"><code>multi-agent-sync.md</code></a> on GitHub.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>memtree.md</strong>
+        <p>Plain Markdown, Git, and pure Bash memory vaults for humans and AI agents. Created by <a class="ext" href="https://github.com/tazzo" target="_blank" rel="noopener">tazzo</a> · MIT License.</p>
+        <p>Warmly inspired by <a class="ext" href="https://johnnydecimal.com/" target="_blank" rel="noopener">Johnny.Decimal</a> by <strong>Johnny Noble</strong>.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Guide</h4>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="system.html">The System</a></li>
+            <li><a href="setup.html">Setup &amp; Config</a></li>
+            <li><a href="faq.html">FAQ &amp; Credits</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a class="ext" href="https://github.com/tazzo/memtree.md" target="_blank" rel="noopener">GitHub Repo</a></li>
+            <li><a class="ext" href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills</a></li>
+            <li><a class="ext" href="https://agents.md" target="_blank" rel="noopener">AGENTS.md</a></li>
+            <li><a class="ext" href="https://johnnydecimal.com/" target="_blank" rel="noopener">Johnny.Decimal</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
